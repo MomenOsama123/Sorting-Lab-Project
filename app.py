@@ -1,8 +1,8 @@
-from insertion_sort import InsertionSort
-from merge_sort import MergeSort
-from quick_sort import QuickSort
-from counting_sort import CountingSort
-from radix_sort import RadixSort
+from Algorithms.Insertion_Sort import InsertionSort
+from Algorithms.Merge_Sort import MergeSort
+from Algorithms.Quick_Sort import QuickSort
+from Algorithms.Counting_Sort import CountingSort
+from Algorithms.Radix_Sort import RadixSort
 
 print("Our Starting Point")
 
