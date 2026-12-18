@@ -1,6 +1,3 @@
-from Algorithms.utils import generate_input
-
-
 class InsertionSort:
     def __init__(self):
         self.comparisons = 0
