@@ -1,3 +1,6 @@
+from Algorithms.utils import generate_input
+
+
 class InsertionSort:
     def __init__(self):
         self.comparisons = 0
@@ -20,6 +23,17 @@ class InsertionSort:
                 print(f"After inserting {key} at index {j + 1}: {data}")
         return data, self.comparisons
 
+    def run_test_input(self):
+        print("\n--- Insertion Sort Test Input (n = 10) ---")
+        tests = {
+            "sorted":   list(range(1, 11)),
+            "reversed": list(range(10, 0, -1)),
+            "random":   generate_input("random", 10),
+        }
+        for kind, arr in tests.items():
+            sorted_arr, comparisons = self.sort(arr)
+            print(f"{kind:<10}{arr} -> Sorted: {sorted_arr} ({comparisons} comparisons)")
+
     def benchmark_InsertionSort(self):
         print(f"\n{'Algorithm':<15}{'Input Kind':<12}{'n':<8}{'Comparisons':<12}{'Sorted?'}")
         print("-" * 65)
@@ -34,7 +48,7 @@ class InsertionSort:
     def run(self):
         while True:
             print("\n========== INSERTION SORT ==========")
-            print("1. Run test")
+            print("1. Run test input (three n = 10 arrays)")
             print("2. Sort a custom array")
             print("3. Run benchmark datasets (n=10, 100, 1000)")
             print("4. Back\n")
@@ -46,11 +60,7 @@ class InsertionSort:
                 continue
 
             if choice == 1:
-                arr = [7, 9, 4, 4, 3, 0, 2, 1, 2, 20]
-                sorted_arr, comparisons = self.sort(arr, print_steps=True)
-                print("\nArray:           ", arr)
-                print("Sorted Array:    ", sorted_arr)
-                print("Comparisons:     ", comparisons)
+                self.run_test_input()
             elif choice == 2:
                 raw = input("\nEnter numbers separated by spaces: ")
                 try:
