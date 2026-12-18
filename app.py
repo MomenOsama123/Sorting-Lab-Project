@@ -21,7 +21,7 @@ while True:
     print("5. Radix Sort")
     print("6. Exit")
 
-    choice = input("Enter your choice (1-6): ")
+    choice = input("Enter your choice (1-6): ").strip()
 
     if choice == '1':
         insertion_sort.run()

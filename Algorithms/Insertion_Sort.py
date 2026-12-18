@@ -1,67 +1,73 @@
-import random
+from Algorithms.utils import generate_input
 
-def insertion_sort(arr):
-    comparisons = 0
-    n = len(arr)
-    for i in range(1, n):
-        key = arr[i]
-        j = i - 1
-        while j >= 0:
-            comparisons += 1
-            if arr[j] > key:
-                arr[j + 1] = arr[j]
-                j -= 1
-            else:
-                break
-        arr[j + 1] = key
-    return arr, comparisons
 
-def run_tests():
-    rng = random.Random(42)
-    print(f'{"Algorithm":<18}{"Input kind":<14}{"n":>6}{"Comparisons":>15}')
-    print("-" * 53)
-    for n in [10, 100, 1000]:
-        sorted_array = list(range(1, n + 1))
-        reversed_array = list(range(n, 0, -1))
-        if n == 10:
-            random_array = [38, 27, 43, 3, 9, 82, 10, 15, 64, 51]
-        else:
-            random_array = rng.sample(range(1, n + 1), n)
-        tests = [
-            ("Sorted", sorted_array),
-            ("Reversed", reversed_array),
-            ("Random", random_array)]
-        for kind, arr in tests:
-            result, count = insertion_sort(arr.copy())
-            print(f'{"Insertion sort":<18}{kind:<14}{n:>6}{count:>15}')
-            if n == 10:
-                print("Input:", arr)
-                print("Output:", result)
+class InsertionSort:
+    def __init__(self):
+        self.comparisons = 0
 
-def run():
-    while True:
-        print("\n===== Insertion Sort Menu =====")
-        print("1. Run required tests")
-        print("2. Enter an array")
-        print("3. Return to main menu")
-        choice = input("Choose an option: ")
-        if choice == "1":
-            run_tests()
-        elif choice == "2":
+    def sort(self, arr, print_steps=False):
+        self.comparisons = 0
+        data = arr.copy()
+        for i in range(1, len(data)):
+            key = data[i]
+            j = i - 1
+            while j >= 0:
+                self.comparisons += 1
+                if data[j] > key:
+                    data[j + 1] = data[j]
+                    j -= 1
+                else:
+                    break
+            data[j + 1] = key
+            if print_steps:
+                print(f"After inserting {key} at index {j + 1}: {data}")
+        return data, self.comparisons
+
+    def benchmark_InsertionSort(self):
+        print(f"\n{'Algorithm':<15}{'Input Kind':<12}{'n':<8}{'Comparisons':<12}{'Sorted?'}")
+        print("-" * 65)
+
+        for kind in ["sorted", "reversed", "random"]:
+            for n in [10, 100, 1000]:
+                arr = generate_input(kind, n)
+                sorted_arr, comparisons = self.sort(arr)
+                ok = sorted_arr == sorted(arr)
+                print(f"{'Insertion Sort':<15}{kind:<12}{n:<8}{comparisons:<12}{ok}")
+
+    def run(self):
+        while True:
+            print("\n========== INSERTION SORT ==========")
+            print("1. Run test")
+            print("2. Sort a custom array")
+            print("3. Run benchmark datasets (n=10, 100, 1000)")
+            print("4. Back\n")
+
             try:
-                arr = list(map(int, input(
-                    "Enter integers separated by spaces: "
-                ).split()))
-                if not arr:
-                    print("Enter at least one integer.")
-                    continue
-                result, count = insertion_sort(arr.copy())
-                print("Original array:", arr)
-                print("Sorted array:", result)
-                print("Comparisons:", count)
+                choice = int(input("Choose an option (1-4): "))
             except ValueError:
-                print("Please enter integers only.")
-        elif choice == "3":
-            return
-        else:
-            print("Invalid choice. Try again.")
+                print("Invalid Choice!\n")
+                continue
+
+            if choice == 1:
+                arr = [7, 9, 4, 4, 3, 0, 2, 1, 2, 20]
+                sorted_arr, comparisons = self.sort(arr, print_steps=True)
+                print("\nArray:           ", arr)
+                print("Sorted Array:    ", sorted_arr)
+                print("Comparisons:     ", comparisons)
+            elif choice == 2:
+                raw = input("\nEnter numbers separated by spaces: ")
+                try:
+                    arr = [int(x) for x in raw.split()]
+                except ValueError:
+                    print("Please enter integers separated by spaces.\n")
+                    continue
+                sorted_arr, comparisons = self.sort(arr, print_steps=True)
+                print("Sorted Array:", sorted_arr)
+                print("Comparisons:", comparisons)
+            elif choice == 3:
+                self.benchmark_InsertionSort()
+            elif choice == 4:
+                print("-" * 15, "Back", "-" * 15)
+                break
+            else:
+                print("Invalid Choice!\n")

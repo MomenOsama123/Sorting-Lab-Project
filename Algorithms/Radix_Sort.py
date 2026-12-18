@@ -72,26 +72,29 @@ class RadixSort:
 
     
     def run(self):
-        print("\n========== RADIX SORT ==========")
-        print("1. Run test input ")
-        print("2. Sort a custom array")
-        print("3. Run benchmark datasets (n=10, 100, 1000)")
+        while True:
+            print("\n========== RADIX SORT ==========")
+            print("1. Run test input ")
+            print("2. Sort a custom array")
+            print("3. Run benchmark datasets (n=10, 100, 1000)")
+            print("4. Back\n")
+            choice = input("Choose an option (1-4): ").strip()
 
-        choice = input("Choose an option (1-3): ").strip()
+            if choice == "1":
+                self.run_test_input()
+            elif choice == "2":
+                raw = input("Enter numbers separated by spaces: ")
+                arr = [int(x) for x in raw.split()]
+                sorted_arr, passes = self.radix_sort(arr, print_array_after_every_step=True)
+                print("Sorted:", sorted_arr)
+                print("Passes:", passes)
+            elif choice == "3":
+                self.benchmark_radix()
+            elif choice == "4":
+                break
+            else:
+                print("Invalid choice.")
 
-        if choice == "1":
-            self.run_test_input()
-        elif choice == "2":
-            raw = input("Enter numbers separated by spaces: ")
-            arr = [int(x) for x in raw.split()]
-            sorted_arr, passes = self.radix_sort(arr, print_array_after_every_step=True)
-            print("Sorted:", sorted_arr)
-            print("Passes:", passes)
-        elif choice == "3":
-            self.benchmark_radix()
-        else:
-            print("Invalid choice.")
 
 
-    
 
