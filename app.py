@@ -9,7 +9,7 @@ print("Our Starting Point")
 # insertion_sort = InsertionSort()
 # merge_sort = MergeSort()
 quick_sort = QuickSort()
-# counting_sort = CountingSort()
+counting_sort = CountingSort()
 # radix_sort = RadixSort()
 
 while True:

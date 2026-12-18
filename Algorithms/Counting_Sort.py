@@ -1,3 +1,81 @@
+from Algorithms.utils import generate_input
+
 class CountingSort:
     def __init__(self):
-        print("Counting Sort Algorithm")
+        print("---------- Counting Sort Algorithm ----------")
+
+    # Count the occurrences of each element in the input array
+    def Counting(self, arr):
+        if not arr:
+            return []
+        
+        maxNum = max(arr)
+        Count = [0] * (maxNum + 1)
+        
+        for el in arr:
+            Count[el] += 1
+        
+        return Count
+
+    # Compute the prefix sum of the count array
+    def PrefixSum(self, arr):
+        Count = self.Counting(arr)
+        prefixSum = Count
+
+        for el in range(1, len(Count)):
+            prefixSum[el] += prefixSum[el - 1]
+        
+        return prefixSum
+
+    # Compute the sorted array using the count and prefix sum arrays
+    def SortArray(self, arr):
+        prefixSum = self.PrefixSum(arr)
+        sortedArray = [0] * len(arr)
+
+        for i in range(len(arr) - 1, -1, -1):
+            el = arr[i]                 # Get the value of the current element
+            temp = prefixSum[el] - 1    # Get the index of the current element in the sorted array
+            sortedArray[temp] = el
+            prefixSum[el] -= 1          # Decrement the count of the current element
+        return sortedArray
+    
+    def benchmark_counting(self):
+        print(f"\n{'Algorithm':<15}{'Input Kind':<12}{'n':<8}{'Comparisons':<14}{'Big O':<10}{'Sorted?'}")
+        print("-" * 60)
+
+        for kind in ["sorted", "reversed", "random"]:
+            for n in [10, 100, 1000]:
+                arr = generate_input(kind, n)
+                sorted_arr = self.SortArray(arr)
+                k = max(arr) if arr else 0
+                ok = sorted_arr == sorted(arr)
+                print(f"{'Counting Sort':<15}{kind:<12}{n:<8}{'N/A':<14}{n + k:<10}{ok}")
+
+
+    def run(self):
+        while True:
+            print("\n1. Run test")
+            print("2. Sort a custom array")
+            print("3. Run benchmark datasets (n=10, 100, 1000)")
+            print("4. Back\n")
+
+            choice = int(input("Choose an option (1-4): "))
+
+            if choice == 1:
+                arr = [7, 9, 4, 4, 3, 0, 2, 1, 2, 20]
+                print("\nThe Arrrrrraaaaay:", arr)
+                print("Count Array:      ", self.Counting(arr))
+                print("Prefix Sum Array: ", self.PrefixSum(arr))
+                print("Sorted Array:     ", self.SortArray(arr))
+            elif choice == 2:
+                raw = input("\nEnter numbers separated by spaces: ")
+                arr = [int(x) for x in raw.split()]
+                print("Sorted Array:", self.SortArray(arr))
+            elif choice == 3:
+                self.benchmark_counting()
+            elif choice == 4:
+                print("-"*15,"Markov was here","-"*15)
+                break
+            else:
+                print("Invalid Choice!\n")
+
