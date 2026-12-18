@@ -6,11 +6,11 @@ from Algorithms.Radix_Sort import RadixSort
 
 print("Our Starting Point")
 
-# insertion_sort = InsertionSort()
-# merge_sort = MergeSort()
+insertion_sort = InsertionSort()
+merge_sort = MergeSort()
 quick_sort = QuickSort()
 counting_sort = CountingSort()
-# radix_sort = RadixSort()
+radix_sort = RadixSort()
 
 while True:
     print("\nChoose an algorithm to run:")
