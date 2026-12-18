@@ -30,22 +30,20 @@ def run_tests():
         tests = [
             ("Sorted", sorted_array),
             ("Reversed", reversed_array),
-            ("Random", random_array)
-        ]
-
+            ("Random", random_array)]
         for kind, arr in tests:
             result, count = insertion_sort(arr.copy())
             print(f'{"Insertion sort":<18}{kind:<14}{n:>6}{count:>15}')
             if n == 10:
                 print("Input:", arr)
                 print("Output:", result)
-                
-def main():
+
+def run():
     while True:
         print("\n===== Insertion Sort Menu =====")
         print("1. Run required tests")
         print("2. Enter an array")
-        print("3. Exit")
+        print("3. Return to main menu")
         choice = input("Choose an option: ")
         if choice == "1":
             run_tests()
@@ -61,16 +59,9 @@ def main():
                 print("Original array:", arr)
                 print("Sorted array:", result)
                 print("Comparisons:", count)
-
             except ValueError:
                 print("Please enter integers only.")
-
         elif choice == "3":
-            print("Program ended.")
-            break
-
+            return
         else:
             print("Invalid choice. Try again.")
-
-if __name__ == "__main__":
-    main()
